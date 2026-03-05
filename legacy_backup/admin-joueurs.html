@@ -1,0 +1,625 @@
+<!-- This file follows the same structure as admin-equipes.html -->
+<!-- For brevity, showing key functional differences only -->
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Joueurs - Rugby Admin</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar (same as other pages) -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin.html" class="admin-logo">
+                    <span class="admin-logo-icon">🏉</span>
+                    <span>Rugby Admin</span>
+                </a>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="admin.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-tournoi.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                    <span>Tournoi</span>
+                </a>
+                <a href="admin-equipes.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Équipes</span>
+                </a>
+                <a href="admin-joueurs.html" class="admin-nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Joueurs</span>
+                </a>
+                <a href="admin-calendrier.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendrier</span>
+                </a>
+                <a href="admin-resultats.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Résultats</span>
+                </a>
+            </nav>
+
+            <div class="admin-user">
+                <div class="admin-user-info">
+                    <div class="admin-user-avatar" id="adminAvatar">A</div>
+                    <div class="admin-user-details">
+                        <span class="admin-user-name" id="adminUsername">Admin</span>
+                        <span class="admin-user-role">Administrateur</span>
+                    </div>
+                </div>
+                <button class="admin-logout-btn" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Déconnexion
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header-title">Gestion des Joueurs</h1>
+                <p class="admin-header-subtitle"><span id="playerCount">0</span> joueurs enregistrés</p>
+            </div>
+
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="admin-action-btn" id="addPlayerBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Ajouter un Joueur
+                </button>
+
+                <button class="admin-action-btn" id="importExcelBtn"
+                    style="background: linear-gradient(135deg, #10b981, #34d399);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Importer Excel/CSV
+                </button>
+            </div>
+
+            <!-- Filter by Team -->
+            <div class="admin-form" style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label class="form-label">Filtrer par Équipe</label>
+                    <select class="form-input" id="teamFilter" onchange="renderPlayerList()">
+                        <option value="">Toutes les équipes</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="playerList"></div>
+        </main>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="importModal"
+        style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 9999; align-items: center; justify-content: center; padding: 2rem;">
+        <div
+            style="background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; padding: 2rem; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="color: white; font-size: 1.5rem; font-weight: 700; margin: 0;">📥 Importer Joueurs Excel/CSV
+                </h2>
+                <button onclick="closeImportModal()"
+                    style="background: rgba(255,255,255,0.1); border: none; border-radius: 0.5rem; width: 32px; height: 32px; cursor: pointer; color: white; font-size: 1.25rem;">×</button>
+            </div>
+
+            <!-- Instructions -->
+            <div
+                style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 0.75rem; padding: 1rem; margin-bottom: 1.5rem;">
+                <p style="color: var(--color-gray-300); margin: 0 0 0.5rem 0;"><strong>Format requis:</strong></p>
+                <p style="color: var(--color-gray-400); margin: 0; font-size: 0.875rem;">
+                    Colonnes: <code
+                        style="background: rgba(255,255,255,0.1); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">Équipe, Numéro, Nom, Prénom, Poste, Age</code>
+                </p>
+            </div>
+
+            <!-- Upload Zone -->
+            <div id="uploadZone"
+                style="border: 3px dashed rgba(99, 102, 241, 0.3); border-radius: 1rem; padding: 3rem; text-align: center; background: rgba(99, 102, 241, 0.05); cursor: pointer; transition: all 0.3s ease; margin-bottom: 1.5rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">📁</div>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Glissez votre fichier ici</h3>
+                <p style="color: var(--color-gray-400); margin-bottom: 1rem;">ou cliquez pour sélectionner</p>
+                <p style="color: var(--color-gray-500); font-size: 0.875rem;">Formats: .csv, .xlsx, .xls</p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+            </div>
+
+            <!-- Preview -->
+            <div id="previewSection" style="display: none;">
+                <div
+                    style="background: rgba(255,255,255,0.03); border-radius: 0.75rem; padding: 1.5rem; max-height: 400px; overflow-y: auto;">
+                    <h4 style="color: white; margin: 0 0 1rem 0;">Prévisualisation (<span id="rowCount">0</span>
+                        joueurs)</h4>
+                    <div id="previewContent"></div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                    <button onclick="resetImport()" class="btn-secondary">Annuler</button>
+                    <button onclick="importPlayers()" class="btn-primary">Importer les Joueurs</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Player Modal -->
+    <div id="editPlayerModal"
+        style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 9999; align-items: center; justify-content: center; padding: 2rem;">
+        <div
+            style="background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; padding: 2rem; max-width: 600px; width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="color: white; font-size: 1.5rem; font-weight: 700; margin: 0;">✏️ Modifier le Joueur</h2>
+                <button onclick="closeEditModal()"
+                    style="background: rgba(255,255,255,0.1); border: none; border-radius: 0.5rem; width: 32px; height: 32px; cursor: pointer; color: white; font-size: 1.25rem;">×</button>
+            </div>
+
+            <form id="editPlayerForm" onsubmit="savePlayer(event)">
+                <input type="hidden" id="editPlayerId">
+
+                <div class="admin-form-row">
+                    <div class="form-group">
+                        <label class="form-label">Équipe *</label>
+                        <select class="form-input" id="editPlayerTeam" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Numéro *</label>
+                        <input type="number" class="form-input" id="editPlayerNumero" min="1" max="99" required>
+                    </div>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nom *</label>
+                        <input type="text" class="form-input" id="editPlayerNom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Prénom</label>
+                        <input type="text" class="form-input" id="editPlayerPrenom">
+                    </div>
+                </div>
+
+                <div class="admin-form-row">
+                    <div class="form-group">
+                        <label class="form-label">Poste *</label>
+                        <select class="form-input" id="editPlayerPoste" required>
+                            <option value="Pilier">Pilier</option>
+                            <option value="Talonneur">Talonneur</option>
+                            <option value="Deuxième ligne">Deuxième ligne</option>
+                            <option value="Troisième ligne aile">Troisième ligne aile</option>
+                            <option value="Troisième ligne centre">Troisième ligne centre</option>
+                            <option value="Demi de mêlée">Demi de mêlée</option>
+                            <option value="Demi d'ouverture">Demi d'ouverture</option>
+                            <option value="Centre">Centre</option>
+                            <option value="Ailier">Ailier</option>
+                            <option value="Arrière">Arrière</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Âge</label>
+                        <input type="number" class="form-input" id="editPlayerAge" min="15" max="50">
+                    </div>
+                </div>
+
+                <div class="admin-form-actions" style="margin-top: 2rem;">
+                    <button type="button" onclick="closeEditModal()" class="btn-secondary">Annuler</button>
+                    <button type="submit" class="btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- XLSX Library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/toast-system.js"></script>
+
+    <script>
+        let importedData = [];
+        const postes = ['Pilier', 'Talonneur', 'Deuxième ligne', 'Troisième ligne aile', 'Troisième ligne centre',
+            'Demi de mêlée', 'Demi d\'ouverture', 'Centre', 'Ailier', 'Arrière'];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateTeamFilter();
+            renderPlayerList();
+
+            document.getElementById('addPlayerBtn').addEventListener('click', () => {
+                const teamId = document.getElementById('teamFilter').value;
+                const nom = prompt('Nom du joueur:');
+                if (!nom) return;
+
+                const poste = prompt('Poste:\n' + postes.map((p, i) => `${i + 1}. ${p}`).join('\n'));
+                const posteIndex = parseInt(poste) - 1;
+
+                if (!adminPanel.data.joueurs) adminPanel.data.joueurs = [];
+
+                adminPanel.data.joueurs.push({
+                    id: `j${Date.now()}`,
+                    equipeId: teamId || adminPanel.data.equipes[0]?.id,
+                    nom: nom,
+                    poste: postes[posteIndex] || postes[0],
+                    numero: adminPanel.data.joueurs.filter(j => j.equipeId === teamId).length + 1
+                });
+
+                adminPanel.saveData();
+                adminPanel.showSuccess('Joueur ajouté');
+                renderPlayerList();
+            });
+
+            // Import Excel button
+            document.getElementById('importExcelBtn').addEventListener('click', openImportModal);
+        });
+
+        function openImportModal() {
+            const modal = document.getElementById('importModal');
+            modal.style.display = 'flex';
+
+            const uploadZone = document.getElementById('uploadZone');
+            const fileInput = document.getElementById('fileInput');
+
+            uploadZone.onclick = () => fileInput.click();
+
+            fileInput.onchange = (e) => {
+                if (e.target.files.length > 0) handleFile(e.target.files[0]);
+            };
+
+            uploadZone.ondragover = (e) => {
+                e.preventDefault();
+                uploadZone.style.borderColor = '#6366f1';
+                uploadZone.style.background = 'rgba(99, 102, 241, 0.15)';
+            };
+
+            uploadZone.ondragleave = () => {
+                uploadZone.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+                uploadZone.style.background = 'rgba(99, 102, 241, 0.05)';
+            };
+
+            uploadZone.ondrop = (e) => {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+                uploadZone.style.background = 'rgba(99, 102, 241, 0.05)';
+                if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+            };
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+            resetImport();
+        }
+
+        function handleFile(file) {
+            const fileName = file.name.toLowerCase();
+            if (fileName.endsWith('.csv')) {
+                readCSV(file);
+            } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                readExcel(file);
+            } else {
+                if (typeof toastSystem !== 'undefined') {
+                    toastSystem.error('Format non supporté');
+                } else alert('Format non supporté');
+            }
+        }
+
+        function readCSV(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const text = e.target.result;
+                const lines = text.split('\n').filter(line => line.trim());
+                if (lines.length < 2) return alert('Fichier vide');
+
+                const headers = lines[0].split(/[,;]/).map(h => h.trim().replace(/"/g, ''));
+                const data = [];
+
+                for (let i = 1; i < lines.length; i++) {
+                    const values = lines[i].split(/[,;]/).map(v => v.trim().replace(/"/g, ''));
+                    const row = {};
+                    headers.forEach((header, index) => row[header] = values[index] || '');
+                    data.push(row);
+                }
+                processData(data);
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function readExcel(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                if (jsonData.length === 0) return alert('Fichier vide');
+                processData(jsonData);
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function processData(data) {
+            importedData = data.map((row, index) => {
+                const equipeNom = row['Équipe'] || row['Equipe'] || row['équipe'] || row['equipe'] || row['Team'] || '';
+                return {
+                    equipeNom: equipeNom.trim(),
+                    numero: parseInt(row['Numéro'] || row['Numero'] || row['Number'] || row['N°'] || index + 1),
+                    nom: (row['Nom'] || row['nom'] || row['Name'] || '').trim(),
+                    prenom: (row['Prénom'] || row['Prenom'] || row['prénom'] || row['prenom'] || row['FirstName'] || '').trim(),
+                    poste: (row['Poste'] || row['poste'] || row['Position'] || 'Pilier').trim(),
+                    age: parseInt(row['Age'] || row['Âge'] || row['age'] || 0) || null
+                };
+            }).filter(p => p.nom);
+
+            if (importedData.length === 0) return alert('Aucune donnée valide');
+            displayPreview();
+        }
+
+        function displayPreview() {
+            const preview = document.getElementById('previewSection');
+            const content = document.getElementById('previewContent');
+            document.getElementById('rowCount').textContent = importedData.length;
+
+            const byTeam = {};
+            importedData.forEach(p => {
+                if (!byTeam[p.equipeNom]) byTeam[p.equipeNom] = [];
+                byTeam[p.equipeNom].push(p);
+            });
+
+            content.innerHTML = Object.entries(byTeam).map(([teamName, players]) => `
+                <div style="margin-bottom: 1.5rem;">
+                    <h5 style="color: white; margin-bottom: 0.75rem;">${teamName} (${players.length})</h5>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem;">
+                        ${players.map(p => `
+                            <div style="background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 0.25rem; font-size: 0.875rem;">
+                                <div style="color: white; font-weight: 600;">#${p.numero} ${p.nom}</div>
+                                <div style="color: var(--color-gray-400); font-size: 0.75rem;">${p.prenom || ''} • ${p.poste}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            preview.style.display = 'block';
+        }
+
+        function importPlayers() {
+            const equipes = adminPanel.data.equipes || [];
+            const joueurs = adminPanel.data.joueurs || [];
+            let imported = 0, errors = 0;
+
+            importedData.forEach(player => {
+                const equipe = equipes.find(e =>
+                    e.nom.toLowerCase() === player.equipeNom.toLowerCase() ||
+                    e.nomCourt.toLowerCase() === player.equipeNom.toLowerCase()
+                );
+
+                if (!equipe) {
+                    errors++;
+                    return;
+                }
+
+                joueurs.push({
+                    id: `j${Date.now()}_${imported}`,
+                    equipeId: equipe.id,
+                    numero: player.numero,
+                    nom: player.nom,
+                    prenom: player.prenom,
+                    poste: player.poste,
+                    age: player.age
+                });
+                imported++;
+            });
+
+            adminPanel.data.joueurs = joueurs;
+            adminPanel.saveData();
+
+            if (typeof toastSystem !== 'undefined') {
+                if (imported > 0) toastSystem.success(`✓ ${imported} joueurs importés !`);
+                if (errors > 0) toastSystem.warning(`⚠️ ${errors} ignorés (équipe non trouvée)`);
+            } else {
+                alert(`${imported} joueurs importés${errors > 0 ? `, ${errors} erreurs` : ''}`);
+            }
+
+            closeImportModal();
+            renderPlayerList();
+        }
+
+        function resetImport() {
+            importedData = [];
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('fileInput').value = '';
+        }
+
+        function populateTeamFilter() {
+            const select = document.getElementById('teamFilter');
+            const teams = adminPanel.data.equipes || [];
+
+            teams.forEach(team => {
+                const option = document.createElement('option');
+                option.value = team.id;
+                option.textContent = team.nom;
+                select.appendChild(option);
+            });
+        }
+
+        function renderPlayerList() {
+            const container = document.getElementById('playerList');
+            const teamFilter = document.getElementById('teamFilter').value;
+            let players = adminPanel.data.joueurs || [];
+
+            if (teamFilter) {
+                players = players.filter(p => p.equipeId === teamFilter);
+            }
+
+            document.getElementById('playerCount').textContent = players.length;
+
+            // Group by team
+            const byTeam = {};
+            players.forEach(p => {
+                if (!byTeam[p.equipeId]) byTeam[p.equipeId] = [];
+                byTeam[p.equipeId].push(p);
+            });
+
+            container.innerHTML = Object.entries(byTeam).map(([teamId, teamPlayers]) => {
+                const team = adminPanel.data.equipes.find(t => t.id === teamId);
+                return `
+          <div class="admin-card" style="margin-bottom: 1.5rem;">
+            <h3 style="color: white; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 40px; height: 40px; border-radius: 0.5rem; background: ${team?.couleurPrimaire}; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white;">
+                ${team?.nomCourt}
+              </div>
+              ${team?.nom || 'Équipe'}
+              <span style="color: var(--color-gray-400); font-weight: 400; font-size: 0.875rem;">(${teamPlayers.length} joueurs)</span>
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.75rem;">
+              ${teamPlayers.map(player => `
+                <div style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="color: white; font-weight: 600;">#${player.numero} ${player.nom}${player.prenom ? ' ' + player.prenom : ''}</div>
+                    <div style="color: var(--color-gray-400); font-size: 0.75rem; margin-top: 0.25rem;">${player.poste}${player.age ? ' • ' + player.age + ' ans' : ''}</div>
+                  </div>
+                  <div style="display: flex; gap: 0.5rem;">
+                    <button onclick="editPlayer('${player.id}')" style="background: rgba(99, 102, 241, 0.1); color: #6366f1; border: none; width: 32px; height: 32px; border-radius: 0.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                    </button>
+                    <button onclick="deletePlayer('${player.id}', '${player.nom}')" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: none; width: 32px; height: 32px; border-radius: 0.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            if (players.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 3rem; color: var(--color-gray-400);">Aucun joueur enregistré</div>';
+            }
+        }
+
+        function editPlayer(playerId) {
+            const player = adminPanel.data.joueurs.find(p => p.id === playerId);
+            if (!player) return;
+
+            // Populate team select
+            const teamSelect = document.getElementById('editPlayerTeam');
+            teamSelect.innerHTML = adminPanel.data.equipes.map(t =>
+                `<option value="${t.id}" ${t.id === player.equipeId ? 'selected' : ''}>${t.nom}</option>`
+            ).join('');
+
+            // Fill form
+            document.getElementById('editPlayerId').value = player.id;
+            document.getElementById('editPlayerNumero').value = player.numero;
+            document.getElementById('editPlayerNom').value = player.nom;
+            document.getElementById('editPlayerPrenom').value = player.prenom || '';
+            document.getElementById('editPlayerPoste').value = player.poste;
+            document.getElementById('editPlayerAge').value = player.age || '';
+
+            // Show modal
+            document.getElementById('editPlayerModal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editPlayerModal').style.display = 'none';
+            document.getElementById('editPlayerForm').reset();
+        }
+
+        function savePlayer(event) {
+            event.preventDefault();
+
+            const playerId = document.getElementById('editPlayerId').value;
+            const playerIndex = adminPanel.data.joueurs.findIndex(p => p.id === playerId);
+
+            if (playerIndex === -1) return;
+
+            adminPanel.data.joueurs[playerIndex] = {
+                id: playerId,
+                equipeId: document.getElementById('editPlayerTeam').value,
+                numero: parseInt(document.getElementById('editPlayerNumero').value),
+                nom: document.getElementById('editPlayerNom').value,
+                prenom: document.getElementById('editPlayerPrenom').value,
+                poste: document.getElementById('editPlayerPoste').value,
+                age: parseInt(document.getElementById('editPlayerAge').value) || null
+            };
+
+            adminPanel.saveData();
+
+            if (typeof toastSystem !== 'undefined') {
+                toastSystem.success('✓ Joueur modifié avec succès');
+            } else {
+                adminPanel.showSuccess('Joueur modifié avec succès');
+            }
+
+            closeEditModal();
+            renderPlayerList();
+        }
+
+        function deletePlayer(playerId, playerName) {
+            if (!confirm(`Supprimer le joueur "${playerName}" ?\n\n⚠️ Cette action est irréversible.`)) {
+                return;
+            }
+
+            adminPanel.data.joueurs = adminPanel.data.joueurs.filter(p => p.id !== playerId);
+            adminPanel.saveData();
+
+            if (typeof toastSystem !== 'undefined') {
+                toastSystem.success('✓ Joueur supprimé');
+            } else {
+                adminPanel.showSuccess('Joueur supprimé');
+            }
+
+            renderPlayerList();
+        }
+    </script>
+</body>
+
+</html>

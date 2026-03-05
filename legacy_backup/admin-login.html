@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Rugby Tournament</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">🏉</div>
+                <h1 class="login-title">Admin Panel</h1>
+                <p class="login-subtitle">Gestion du Tournoi de Rugby</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="login-error" id="loginError"></div>
+
+                <div class="form-group">
+                    <label class="form-label" for="username">Nom d'utilisateur</label>
+                    <input type="text" class="form-input" id="username" name="username"
+                        placeholder="Entrez votre nom d'utilisateur" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Mot de passe</label>
+                    <input type="password" class="form-input" id="password" name="password"
+                        placeholder="Entrez votre mot de passe" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="login-submit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Se connecter
+                </button>
+            </form>
+
+            <div
+                style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                <a href="index.html" style="color: #6366f1; text-decoration: none; font-size: 0.875rem;">
+                    ← Retour au site public
+                </a>
+            </div>
+
+            <div style="margin-top: 1.5rem; text-align: center; font-size: 0.75rem; color: #6b7280;">
+                <p><strong>Identifiants par défaut:</strong></p>
+                <p>Utilisateur: <code
+                        style="background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px;">admin</code>
+                </p>
+                <p>Mot de passe: <code
+                        style="background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px;">rugby2025</code>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            // Clear previous errors
+            errorDiv.classList.remove('show');
+            errorDiv.textContent = '';
+
+            // Attempt login
+            const result = auth.login(username, password);
+
+            if (result.success) {
+                // Show success animation
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                submitBtn.textContent = '✓ Connexion réussie !';
+                submitBtn.style.background = 'linear-gradient(135deg, #10b981, #34d399)';
+
+                // Redirect after short delay
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 500);
+            } else {
+                // Show error
+                errorDiv.textContent = result.error;
+                errorDiv.classList.add('show');
+
+                // Shake animation
+                const container = document.querySelector('.login-container');
+                container.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    container.style.animation = '';
+                }, 500);
+            }
+        });
+
+        // Check if already logged in
+        if (auth.isAuthenticated()) {
+            window.location.href = 'admin.html';
+        }
+    </script>
+
+    <style>
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-10px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(10px);
+            }
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.875em;
+        }
+    </style>
+</body>
+
+</html>

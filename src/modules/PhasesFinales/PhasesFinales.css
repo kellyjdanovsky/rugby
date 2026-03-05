@@ -1,0 +1,123 @@
+.bracket-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem;
+    overflow-x: auto;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 16px;
+    min-height: 600px;
+}
+
+.bracket-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Changed from center to allow custom spacing via margin */
+    gap: 2rem;
+    flex: 1;
+    min-width: 300px;
+}
+
+.bracket-column.semis {
+    justify-content: space-around;
+}
+
+.bracket-column.final {
+    justify-content: center;
+}
+
+.bracket-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.match-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    min-height: 140px;
+}
+
+.match-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.match-label {
+    text-align: left;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.team-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.team-row:last-child {
+    border-bottom: none;
+}
+
+.team-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.team-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #f1f5f9;
+}
+
+.team-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.score-input {
+    width: 40px;
+    text-align: center;
+    padding: 0.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.match-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.winner-indicator {
+    color: var(--color-success);
+    margin-left: 0.5rem;
+}
+
+/* Edit Mode styling */
+.input-xs {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    background: white;
+}

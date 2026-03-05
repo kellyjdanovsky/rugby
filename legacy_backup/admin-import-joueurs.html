@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Joueurs - Rugby Admin</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/toast.css">
+
+    <style>
+        .upload-zone {
+            border: 3px dashed rgba(99, 102, 241, 0.3);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            background: rgba(99, 102, 241, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .upload-zone:hover {
+            border-color: rgba(99, 102, 241, 0.6);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .upload-zone.dragover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.15);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .preview-table {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 2rem;
+        }
+
+        .mapping-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin.html" class="admin-logo">
+                    <span class="admin-logo-icon">🏉</span>
+                    <span>Rugby Admin</span>
+                </a>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="admin.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-tournoi.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                    <span>Tournoi</span>
+                </a>
+                <a href="admin-equipes.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Équipes</span>
+                </a>
+                <a href="admin-joueurs.html" class="admin-nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Joueurs</span>
+                </a>
+                <a href="admin-calendrier.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendrier</span>
+                </a>
+                <a href="admin-resultats.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Résultats</span>
+                </a>
+            </nav>
+
+            <div class="admin-user">
+                <div class="admin-user-info">
+                    <div class="admin-user-avatar" id="adminAvatar">A</div>
+                    <div class="admin-user-details">
+                        <span class="admin-user-name" id="adminUsername">Admin</span>
+                        <span class="admin-user-role">Administrateur</span>
+                    </div>
+                </div>
+                <button class="admin-logout-btn" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Déconnexion
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header-title">📥 Import Joueurs Excel/CSV</h1>
+                <p class="admin-header-subtitle">Importer les listes de joueurs depuis Excel ou CSV</p>
+            </div>
+
+            <!-- Instructions -->
+            <div class="admin-card" style="margin-bottom: 2rem;">
+                <h3 style="color: white; margin-bottom: 1rem;">📋 Format du Fichier</h3>
+                <p style="color: var(--color-gray-300); margin-bottom: 1rem;">
+                    Votre fichier Excel/CSV doit contenir les colonnes suivantes :
+                </p>
+                <ul style="color: var(--color-gray-400); line-height: 2;">
+                    <li><strong>Équipe</strong> - Nom de l'équipe (doit déjà exister)</li>
+                    <li><strong>Numéro</strong> - Numéro du maillot (1-99)</li>
+                    <li><strong>Nom</strong> - Nom du joueur</li>
+                    <li><strong>Prénom</strong> - Prénom du joueur (optionnel)</li>
+                    <li><strong>Poste</strong> - Poste (Pilier, Talonneur, etc.)</li>
+                    <li><strong>Age</strong> - Âge (optionnel)</li>
+                </ul>
+
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="assets/templates/template-joueurs.csv" download class="btn btn-secondary">
+                        📄 Télécharger Template CSV
+                    </a>
+                    <a href="assets/templates/template-joueurs.xlsx" download class="btn btn-secondary">
+                        📊 Télécharger Template Excel
+                    </a>
+                </div>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">📁</div>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Glissez votre fichier ici</h3>
+                <p style="color: var(--color-gray-400); margin-bottom: 1rem;">
+                    ou cliquez pour sélectionner
+                </p>
+                <p style="color: var(--color-gray-500); font-size: 0.875rem;">
+                    Formats acceptés: .csv, .xlsx, .xls
+                </p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+            </div>
+
+            <!-- Preview Section -->
+            <div id="previewSection" style="display: none;">
+                <div class="admin-card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: white;">Prévisualisation (<span id="rowCount">0</span> joueurs)</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn-secondary" onclick="resetImport()">Annuler</button>
+                            <button class="btn-primary" id="importBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2"
+                                    style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                Importer les Joueurs
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="preview-table" id="previewTable"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- XLSX Library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/toast-system.js"></script>
+
+    <script>
+        let importedData = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const uploadZone = document.getElementById('uploadZone');
+            const fileInput = document.getElementById('fileInput');
+
+            // Click to upload
+            uploadZone.addEventListener('click', () => fileInput.click());
+
+            // File selection
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            // Drag and drop
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+
+                if (e.dataTransfer.files.length > 0) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Import button
+            document.getElementById('importBtn').addEventListener('click', importPlayers);
+        });
+
+        function handleFile(file) {
+            const fileName = file.name.toLowerCase();
+
+            if (fileName.endsWith('.csv')) {
+                readCSV(file);
+            } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                readExcel(file);
+            } else {
+                toastSystem.error('Format de fichier non supporté');
+            }
+        }
+
+        function readCSV(file) {
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                const text = e.target.result;
+                const lines = text.split('\n').filter(line => line.trim());
+
+                if (lines.length < 2) {
+                    toastSystem.error('Le fichier CSV est vide');
+                    return;
+                }
+
+                const headers = lines[0].split(/[,;]/).map(h => h.trim().replace(/"/g, ''));
+                const data = [];
+
+                for (let i = 1; i < lines.length; i++) {
+                    const values = lines[i].split(/[,;]/).map(v => v.trim().replace(/"/g, ''));
+                    const row = {};
+
+                    headers.forEach((header, index) => {
+                        row[header] = values[index] || '';
+                    });
+
+                    data.push(row);
+                }
+
+                processData(data);
+            };
+
+            reader.readAsText(file);
+        }
+
+        function readExcel(file) {
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+
+                if (jsonData.length === 0) {
+                    toastSystem.error('Le fichier Excel est vide');
+                    return;
+                }
+
+                processData(jsonData);
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+
+        function processData(data) {
+            importedData = data.map((row, index) => {
+                // Map avec flexibilité pour différents noms de colonnes
+                const equipeNom = row['Équipe'] || row['Equipe'] || row['équipe'] || row['equipe'] || row['Team'] || '';
+
+                return {
+                    equipeNom: equipeNom.trim(),
+                    numero: parseInt(row['Numéro'] || row['Numero'] || row['Number'] || row['N°'] || index + 1),
+                    nom: (row['Nom'] || row['nom'] || row['Name'] || '').trim(),
+                    prenom: (row['Prénom'] || row['Prenom'] || row['prénom'] || row['prenom'] || row['FirstName'] || '').trim(),
+                    poste: (row['Poste'] || row['poste'] || row['Position'] || 'Pilier').trim(),
+                    age: parseInt(row['Age'] || row['Âge'] || row['age'] || 0) || null
+                };
+            }).filter(player => player.nom); // Garder uniquement ceux avec un nom
+
+            if (importedData.length === 0) {
+                toastSystem.error('Aucune donnée valide trouvée');
+                return;
+            }
+
+            displayPreview();
+            toastSystem.success(`${importedData.length} joueurs détectés`);
+        }
+
+        function displayPreview() {
+            const previewSection = document.getElementById('previewSection');
+            const previewTable = document.getElementById('previewTable');
+            const rowCount = document.getElementById('rowCount');
+
+            rowCount.textContent = importedData.length;
+
+            // Group by team
+            const byTeam = {};
+            importedData.forEach(player => {
+                if (!byTeam[player.equipeNom]) {
+                    byTeam[player.equipeNom] = [];
+                }
+                byTeam[player.equipeNom].push(player);
+            });
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 1.5rem;">';
+
+            Object.entries(byTeam).forEach(([teamName, players]) => {
+                html += `
+          <div style="background: rgba(255, 255, 255, 0.03); padding: 1.5rem; border-radius: 0.75rem;">
+            <h4 style="color: white; margin-bottom: 1rem;">
+              ${teamName} (${players.length} joueurs)
+            </h4>
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="background: rgba(99, 102, 241, 0.1);">
+                    <th style="padding: 0.75rem; text-align: left; color: white; border-bottom: 1px solid rgba(255,255,255,0.1);">N°</th>
+                    <th style="padding: 0.75rem; text-align: left; color: white; border-bottom: 1px solid rgba(255,255,255,0.1);">Nom</th>
+                    <th style="padding: 0.75rem; text-align: left; color: white; border-bottom: 1px solid rgba(255,255,255,0.1);">Prénom</th>
+                    <th style="padding: 0.75rem; text-align: left; color: white; border-bottom: 1px solid rgba(255,255,255,0.1);">Poste</th>
+                    <th style="padding: 0.75rem; text-align: left; color: white; border-bottom: 1px solid rgba(255,255,255,0.1);">Âge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${players.map(p => `
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                      <td style="padding: 0.75rem; color: var(--color-gray-300);">${p.numero}</td>
+                      <td style="padding: 0.75rem; color: white; font-weight: 600;">${p.nom}</td>
+                      <td style="padding: 0.75rem; color: var(--color-gray-300);">${p.prenom}</td>
+                      <td style="padding: 0.75rem; color: var(--color-gray-400);">${p.poste}</td>
+                      <td style="padding: 0.75rem; color: var(--color-gray-400);">${p.age || '-'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+            });
+
+            html += '</div>';
+
+            previewTable.innerHTML = html;
+            previewSection.style.display = 'block';
+        }
+
+        function importPlayers() {
+            if (importedData.length === 0) {
+                toastSystem.error('Aucune donnée à importer');
+                return;
+            }
+
+            const equipes = adminPanel.data.equipes || [];
+            const joueurs = adminPanel.data.joueurs || [];
+
+            let imported = 0;
+            let errors = 0;
+
+            importedData.forEach(player => {
+                // Find team
+                const equipe = equipes.find(e =>
+                    e.nom.toLowerCase() === player.equipeNom.toLowerCase() ||
+                    e.nomCourt.toLowerCase() === player.equipeNom.toLowerCase()
+                );
+
+                if (!equipe) {
+                    errors++;
+                    console.error(`Équipe non trouvée: ${player.equipeNom}`);
+                    return;
+                }
+
+                // Add player
+                joueurs.push({
+                    id: `j${Date.now()}_${imported}`,
+                    equipeId: equipe.id,
+                    numero: player.numero,
+                    nom: player.nom,
+                    prenom: player.prenom,
+                    poste: player.poste,
+                    age: player.age
+                });
+
+                imported++;
+            });
+
+            adminPanel.data.joueurs = joueurs;
+            adminPanel.saveData();
+
+            if (imported > 0) {
+                toastSystem.success(`✓ ${imported} joueurs importés avec succès !`);
+            }
+
+            if (errors > 0) {
+                toastSystem.warning(`⚠️ ${errors} joueurs non importés (équipe non trouvée)`);
+            }
+
+            setTimeout(() => {
+                window.location.href = 'admin-joueurs.html';
+            }, 2000);
+        }
+
+        function resetImport() {
+            importedData = [];
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('fileInput').value = '';
+        }
+    </script>
+</body>
+
+</html>

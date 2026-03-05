@@ -1,0 +1,938 @@
+/* ==============================================
+   EXPORT STYLES - Rugby Tournament
+   Professional Export Design System
+   ============================================== */
+
+/* ==============================================
+   EXPORT FORMAT VARIABLES
+   Define dimensions for different export formats
+   ============================================== */
+
+:root {
+    /* A4 Portrait @ 300 DPI (210 × 297 mm = 2480 × 3508 px) */
+    --export-a4-portrait-width: 2480px;
+    --export-a4-portrait-height: 3508px;
+
+    /* A4 Landscape */
+    --export-a4-landscape-width: 3508px;
+    --export-a4-landscape-height: 2480px;
+
+    /* A4 Portrait Preview (scaled for display) */
+    --export-a4-preview-width: 620px;
+    --export-a4-preview-height: 877px;
+
+    /* A3 Portrait @ 300 DPI (297 × 420 mm = 3508 × 4961 px) */
+    --export-a3-portrait-width: 3508px;
+    --export-a3-portrait-height: 4961px;
+
+    /* Instagram Post (1080 × 1080) */
+    --export-instagram-post-width: 1080px;
+    --export-instagram-post-height: 1080px;
+
+    /* Instagram Story (1080 × 1920) */
+    --export-instagram-story-width: 1080px;
+    --export-instagram-story-height: 1920px;
+
+    /* Facebook Post (1200 × 630) */
+    --export-facebook-width: 1200px;
+    --export-facebook-height: 630px;
+
+    /* Twitter/X Post (1600 × 900) */
+    --export-twitter-width: 1600px;
+    --export-twitter-height: 900px;
+
+    /* Full HD (1920 × 1080) */
+    --export-hd-width: 1920px;
+    --export-hd-height: 1080px;
+
+    /* 4K UHD (3840 × 2160) */
+    --export-4k-width: 3840px;
+    --export-4k-height: 2160px;
+
+    /* Social Vertical 4:5 (1080 × 1350) */
+    --export-social-vertical-width: 1080px;
+    --export-social-vertical-height: 1350px;
+
+    /* Default export dimensions (legacy) */
+    --export-width: 1080px;
+    --export-min-height: 1350px;
+}
+
+/* Format-specific classes */
+.export-format-a4-portrait {
+    --export-width: var(--export-a4-portrait-width);
+    --export-min-height: var(--export-a4-portrait-height);
+}
+
+.export-format-a4-landscape {
+    --export-width: var(--export-a4-landscape-width);
+    --export-min-height: var(--export-a4-landscape-height);
+}
+
+.export-format-a3-portrait {
+    --export-width: var(--export-a3-portrait-width);
+    --export-min-height: var(--export-a3-portrait-height);
+}
+
+.export-format-instagram-post {
+    --export-width: var(--export-instagram-post-width);
+    --export-min-height: var(--export-instagram-post-height);
+}
+
+.export-format-instagram-story {
+    --export-width: var(--export-instagram-story-width);
+    --export-min-height: var(--export-instagram-story-height);
+}
+
+.export-format-facebook {
+    --export-width: var(--export-facebook-width);
+    --export-min-height: var(--export-facebook-height);
+}
+
+.export-format-twitter {
+    --export-width: var(--export-twitter-width);
+    --export-min-height: var(--export-twitter-height);
+}
+
+.export-format-hd {
+    --export-width: var(--export-hd-width);
+    --export-min-height: var(--export-hd-height);
+}
+
+.export-format-4k {
+    --export-width: var(--export-4k-width);
+    --export-min-height: var(--export-4k-height);
+}
+
+.export-format-social-vertical {
+    --export-width: var(--export-social-vertical-width);
+    --export-min-height: var(--export-social-vertical-height);
+}
+
+/* Preview mode scaling */
+.export-preview-mode {
+    transform-origin: top center;
+}
+
+.export-preview-mode.export-format-a4-portrait {
+    transform: scale(0.25);
+    margin-bottom: calc(-75% * var(--export-a4-portrait-height) / var(--export-a4-portrait-width));
+}
+
+.export-preview-mode.export-format-a4-landscape {
+    transform: scale(0.2);
+}
+
+.export-preview-mode.export-format-instagram-story {
+    transform: scale(0.5);
+}
+
+/* ==============================================
+   EXPORT CONTAINER
+   ============================================== */
+
+.export-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: var(--z-modal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: auto;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.export-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: calc(var(--z-modal) + 10);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: var(--radius-2xl);
+    padding: 1.25rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+.export-toolbar-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.export-toolbar-divider {
+    width: 1px;
+    height: 2rem;
+    background: linear-gradient(to bottom, transparent, #e2e8f0, transparent);
+    margin: 0 0.5rem;
+}
+
+/* ==============================================
+   EXPORT CARD (THE CAPTURED ELEMENT)
+   ============================================== */
+
+.export-card {
+    width: var(--export-width);
+    min-height: var(--export-min-height);
+    height: auto;
+    position: relative;
+    overflow: visible;
+    font-family: var(--font-body);
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+.export-card--dark {
+    background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+    color: #ffffff;
+}
+
+.export-card--light {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: var(--color-text-main);
+}
+
+/* ==============================================
+   EXPORT BACKGROUNDS - PREMIUM STYLES
+   ============================================== */
+
+.export-bg-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.export-bg-gradient-mesh {
+    background:
+        radial-gradient(ellipse at 0% 0%, var(--mesh-color-1, rgba(5, 150, 105, 0.25)) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, var(--mesh-color-2, rgba(245, 158, 11, 0.2)) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, var(--mesh-color-3, rgba(59, 130, 246, 0.1)) 0%, transparent 60%);
+    opacity: 0.8;
+    filter: contrast(1.1) saturate(1.2);
+}
+
+.export-bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.12'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+}
+
+.export-bg-vignette {
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.export-bg-lines {
+    background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.02) 10px, rgba(255, 255, 255, 0.02) 11px),
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.02) 10px, rgba(0, 0, 0, 0.02) 11px);
+    mix-blend-mode: overlay;
+}
+
+/* Custom Background Image Overlay */
+.export-bg-custom {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.export-bg-custom-overlay {
+    background: linear-gradient(to bottom,
+            rgba(2, 6, 23, var(--overlay-opacity, 0.85)),
+            rgba(2, 6, 23, calc(var(--overlay-opacity, 0.85) + 0.1)));
+}
+
+/* ==============================================
+   EXPORT HEADER
+   ============================================== */
+
+.export-header {
+    padding: 2.5rem 3rem;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.export-header--dark {
+    background: linear-gradient(to bottom, rgba(2, 6, 23, 0.95), transparent);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.export-header--light {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), transparent);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.export-header-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.export-logo {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+    transition: transform var(--transition-normal);
+}
+
+.export-logo--main {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.export-logo--team {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.export-logo--small {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    opacity: 0.9;
+}
+
+.export-header-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+.export-header-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    opacity: 0.7;
+}
+
+.export-header-slogan {
+    font-family: var(--font-accent);
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-top: 0.75rem;
+    opacity: 0.8;
+}
+
+/* ==============================================
+   EXPORT CONTENT AREA
+   ============================================== */
+
+.export-content {
+    flex: 1;
+    padding: 2rem 3rem;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+
+.export-section {
+    margin-bottom: 2rem;
+}
+
+.export-section-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    padding: 0.75rem 3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.export-section-title--dark {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.export-section-title--light {
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.03), transparent);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    color: var(--color-text-muted);
+}
+
+/* ==============================================
+   EXPORT GLASS CARDS
+   ============================================== */
+
+.export-glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.export-glass--dark {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.65) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-glass--light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ==============================================
+   EXPORT FOOTER
+   ============================================== */
+
+.export-footer {
+    padding: 1.5rem 3rem;
+    margin-top: auto;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.export-footer--dark {
+    background: rgba(2, 6, 23, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-footer--light {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.export-footer-info {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.export-footer-date {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+/* ==============================================
+   EXPORT TEAM DISPLAY
+   ============================================== */
+
+.export-team-block {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.export-team-logo {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 30px var(--team-color, rgba(255, 255, 255, 0.3)));
+}
+
+.export-team-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.export-team-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.export-team-name {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==============================================
+   EXPORT SCORE DISPLAY
+   ============================================== */
+
+.export-score-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem 3rem;
+    border-radius: var(--radius-2xl);
+}
+
+.export-score-container--dark {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.export-score {
+    font-family: var(--font-heading);
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+}
+
+.export-score-separator {
+    font-size: 3rem;
+    opacity: 0.4;
+    color: #fff;
+    font-weight: 300;
+}
+
+.export-score-label {
+    margin-top: 1.5rem;
+    padding: 0.6rem 2.5rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.export-score-label--dark {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==============================================
+   EXPORT VS SEPARATOR
+   ============================================== */
+
+.export-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.8rem;
+    border-radius: var(--radius-lg);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.export-vs--default {
+    font-size: 1.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.export-vs--gradient {
+    font-size: 2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==============================================
+   EXPORT RANKINGS / STANDINGS
+   ============================================== */
+
+.export-ranking-row {
+    display: grid;
+    grid-template-columns: 80px 4fr repeat(7, 1fr);
+    align-items: center;
+    padding: 1.2rem 2rem;
+    border-radius: var(--radius-xl);
+    margin-bottom: 0.6rem;
+    position: relative;
+    transition: transform var(--transition-normal);
+}
+
+.export-ranking-row--gold {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.2) 0%, rgba(250, 204, 21, 0.05) 100%);
+    border: 2px solid #facc15;
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: scale(1.02);
+}
+
+.export-ranking-row--silver {
+    background: linear-gradient(135deg, rgba(226, 232, 240, 0.15) 0%, rgba(226, 232, 240, 0.05) 100%);
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 0 20px rgba(226, 232, 240, 0.2);
+}
+
+.export-ranking-row--bronze {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, rgba(217, 119, 6, 0.05) 100%);
+    border: 1px solid #d97706;
+    box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+}
+
+.export-ranking-row--default {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.6) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.export-rank {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.export-rank--gold {
+    font-size: 2.8rem;
+    color: #facc15;
+    text-shadow: 0 0 30px rgba(250, 204, 21, 0.6), 0 0 60px rgba(250, 204, 21, 0.3);
+}
+
+.export-rank--silver {
+    font-size: 2.4rem;
+    color: #e2e8f0;
+    text-shadow: 0 2px 10px rgba(226, 232, 240, 0.3);
+}
+
+.export-rank--default {
+    font-size: 2rem;
+    color: #94a3b8;
+}
+
+/* ==============================================
+   EXPORT TIMELINE
+   ============================================== */
+
+.export-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.export-timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.export-timeline-line--dark {
+    background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0.1) 90%, transparent 100%);
+}
+
+.export-timeline-event {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.export-timeline-node {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    z-index: 20;
+}
+
+.export-timeline-node--dark {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    box-shadow: 0 0 20px var(--node-color, rgba(255, 255, 255, 0.2));
+}
+
+.export-timeline-card {
+    width: 42%;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 280px;
+}
+
+/* ==============================================
+   EXPORT BADGES
+   ============================================== */
+
+.export-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.export-badge--primary {
+    background: var(--gradient-primary);
+    color: #fff;
+    box-shadow: var(--shadow-primary);
+}
+
+.export-badge--secondary {
+    background: var(--gradient-secondary);
+    color: #000;
+    box-shadow: var(--shadow-secondary);
+}
+
+.export-badge--outline {
+    background: transparent;
+    border: 2px solid currentColor;
+}
+
+.export-badge--glass {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+}
+
+/* ==============================================
+   EXPORT MATCH CARD
+   ============================================== */
+
+.export-match-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2rem;
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+}
+
+.export-match-time {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    min-width: 110px;
+    text-align: center;
+    padding-right: 1.5rem;
+}
+
+.export-match-teams {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0 1.5rem;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.export-match-team {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex: 1;
+}
+
+.export-match-team-logo {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+.export-match-team-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.export-match-team-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.export-match-team-abbr {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 0.9;
+    letter-spacing: 1px;
+}
+
+.export-match-team-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.export-match-pool {
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ==============================================
+   EXPORT WATERMARK
+   ============================================== */
+
+.export-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.03;
+    z-index: 0;
+    pointer-events: none;
+    filter: grayscale(100%);
+}
+
+.export-watermark img {
+    width: 100%;
+    height: auto;
+}
+
+/* ==============================================
+   EXPORT MVP CARD
+   ============================================== */
+
+.export-mvp {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.15) 0%, rgba(250, 204, 21, 0.05) 100%);
+    border: 2px solid rgba(250, 204, 21, 0.4);
+    padding: 1rem 2.5rem;
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.2);
+}
+
+.export-mvp-label {
+    color: #facc15;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+.export-mvp-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+/* ==============================================
+   RESPONSIVE EXPORT PREVIEW
+   ============================================== */
+
+@media (max-width: 1200px) {
+    .export-overlay {
+        align-items: flex-start;
+    }
+
+    .export-card {
+        transform-origin: top center;
+        transform: scale(0.8);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .export-card {
+        transform: scale(0.6);
+    }
+
+    .export-toolbar {
+        padding: 1rem;
+    }
+
+    .export-toolbar-row {
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .export-card {
+        transform: scale(0.4);
+    }
+
+    .export-toolbar {
+        gap: 0.5rem;
+    }
+
+    .export-toolbar-divider {
+        display: none;
+    }
+}
+
+/* ==============================================
+   PRINT OPTIMIZATION
+   ============================================== */
+
+@media print {
+    .export-overlay {
+        background: none;
+        padding: 0;
+    }
+
+    .export-toolbar {
+        display: none;
+    }
+
+    .export-card {
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+}

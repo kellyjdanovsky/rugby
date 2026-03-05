@@ -1,0 +1,720 @@
+/* ===== RUGBY TOURNAMENT - EXPORT TEMPLATES STYLES ===== */
+/* Professional Print-Ready Styles for PDF and Image Export */
+
+/* ===== EXPORT CONTAINER ===== */
+.export-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--gradient-primary);
+    color: var(--color-white);
+    font-family: var(--font-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.export-container.landscape {
+    min-height: 100vh;
+    aspect-ratio: 16/9;
+}
+
+.export-container.portrait {
+    min-height: 100vh;
+    aspect-ratio: 9/16;
+}
+
+.export-container.a4-landscape {
+    width: 297mm;
+    min-height: 210mm;
+}
+
+.export-container.a4-portrait {
+    width: 210mm;
+    min-height: 297mm;
+}
+
+/* ===== EXPORT HEADER ===== */
+.export-header {
+    background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(26, 26, 46, 0.95) 100%);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid var(--color-accent);
+}
+
+.export-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    pointer-events: none;
+}
+
+.export-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+    box-shadow: 0 0 30px rgba(233, 69, 96, 0.5);
+}
+
+.export-logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.export-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.export-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-gray-300);
+    font-weight: 400;
+}
+
+.export-saison {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 25px;
+    background: var(--gradient-accent);
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ===== EXPORT BODY ===== */
+.export-body {
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== JOURNEE SECTION ===== */
+.export-journee {
+    margin-bottom: 40px;
+}
+
+.export-journee-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-journee-number {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-accent);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+}
+
+.export-journee-info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.export-journee-info p {
+    color: var(--color-gray-400);
+    font-size: 0.95rem;
+}
+
+/* ===== MATCH ROW ===== */
+.export-match {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.export-match:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.export-match-time {
+    width: 80px;
+    text-align: center;
+}
+
+.export-match-time .time {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.export-match-time .date {
+    font-size: 0.8rem;
+    color: var(--color-gray-400);
+}
+
+.export-match-teams {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.export-team {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.export-team.home {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.export-team.away {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.export-team-logo {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.export-team-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.export-team-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.export-match-score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    min-width: 100px;
+    justify-content: center;
+}
+
+.export-score-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.export-score-separator {
+    color: var(--color-gray-500);
+    font-size: 1.2rem;
+}
+
+.export-match-vs {
+    padding: 8px 20px;
+    background: rgba(233, 69, 96, 0.2);
+    border-radius: 8px;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+}
+
+.export-match-info {
+    width: 200px;
+    text-align: right;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-match-lieu {
+    font-size: 0.9rem;
+    color: var(--color-gray-300);
+    margin-bottom: 5px;
+}
+
+.export-match-tarifs {
+    font-size: 0.8rem;
+    color: var(--color-gray-400);
+}
+
+/* ===== CLASSEMENT TABLE EXPORT ===== */
+.export-classement-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.export-classement-table th {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 18px 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-gray-300);
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.export-classement-table td {
+    padding: 16px 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.export-classement-table tbody tr:hover {
+    background: rgba(233, 69, 96, 0.1);
+}
+
+.export-classement-table .rank-cell {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.export-classement-table .rank-1 {
+    color: var(--color-gold);
+}
+
+.export-classement-table .rank-2 {
+    color: var(--color-silver);
+}
+
+.export-classement-table .rank-3 {
+    color: var(--color-bronze);
+}
+
+.export-classement-table .team-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+}
+
+.export-classement-table .team-logo-cell {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.export-classement-table .team-name-cell {
+    font-weight: 600;
+}
+
+.export-classement-table .points-cell {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-accent);
+}
+
+.export-classement-table .diff-positive {
+    color: var(--color-success);
+}
+
+.export-classement-table .diff-negative {
+    color: var(--color-error);
+}
+
+/* ===== PODIUM EXPORT ===== */
+.export-podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 40px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.export-podium-place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.export-podium-team-info {
+    margin-bottom: 20px;
+}
+
+.export-podium-logo {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.export-podium-logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.export-podium-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.export-podium-points {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.export-podium-block {
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px;
+    border-radius: 15px 15px 0 0;
+}
+
+.export-podium-block.gold {
+    height: 200px;
+    background: var(--gradient-gold);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+}
+
+.export-podium-block.silver {
+    height: 160px;
+    background: var(--gradient-silver);
+    box-shadow: 0 0 30px rgba(192, 192, 192, 0.4);
+}
+
+.export-podium-block.bronze {
+    height: 120px;
+    background: var(--gradient-bronze);
+    box-shadow: 0 0 25px rgba(205, 127, 50, 0.4);
+}
+
+.export-podium-rank {
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.3);
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+/* ===== STATISTIQUES EXPORT ===== */
+.export-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.export-stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    margin-bottom: 8px;
+}
+
+.export-stat-label {
+    font-size: 0.9rem;
+    color: var(--color-gray-400);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== CHART CONTAINER ===== */
+.export-chart {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-chart-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ===== BAR CHART ===== */
+.export-bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.export-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.export-bar-label {
+    width: 120px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: right;
+}
+
+.export-bar-track {
+    flex: 1;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.export-bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: width 1s ease-out;
+}
+
+.export-bar-fill.team-1 {
+    background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
+}
+
+.export-bar-fill.team-2 {
+    background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+/* ===== RADAR CHART PLACEHOLDER ===== */
+.export-radar-chart {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ===== EXPORT FOOTER ===== */
+.export-footer {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.export-tarifs {
+    display: flex;
+    gap: 25px;
+}
+
+.export-tarif {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.export-tarif-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--gradient-accent);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.export-tarif-text {
+    font-size: 0.9rem;
+}
+
+.export-tarif-text strong {
+    color: var(--color-accent);
+}
+
+.export-contacts {
+    display: flex;
+    gap: 25px;
+    font-size: 0.9rem;
+    color: var(--color-gray-400);
+}
+
+.export-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.export-sponsors {
+    padding: 20px 40px;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.export-sponsor-logo {
+    height: 40px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+}
+
+.export-copyright {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    font-size: 0.8rem;
+    color: var(--color-gray-500);
+}
+
+/* ===== TEMPLATE VARIATIONS ===== */
+
+/* Template Moderne */
+.template-moderne .export-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* Template Gradient */
+.template-gradient {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 50%, #16213e 100%);
+}
+
+.template-gradient .export-header {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(233, 69, 96, 0.2) 100%);
+}
+
+/* Template Neon */
+.template-neon {
+    background: #0a0a0a;
+}
+
+.template-neon .export-header {
+    background: transparent;
+    border-bottom: 2px solid #00f5ff;
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+}
+
+.template-neon .export-title {
+    color: #00f5ff;
+    text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 40px #00f5ff;
+    -webkit-text-fill-color: #00f5ff;
+}
+
+.template-neon .export-match {
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.1);
+}
+
+.template-neon .export-match:hover {
+    box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
+}
+
+/* Template 3D Sphere */
+.template-3d-sphere {
+    position: relative;
+}
+
+.template-3d-sphere::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.3), rgba(233, 69, 96, 0.2), transparent);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== PRINT OPTIMIZATION ===== */
+@media print {
+    .export-container {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    .export-header,
+    .export-body,
+    .export-footer {
+        page-break-inside: avoid;
+    }
+
+    .export-journee {
+        page-break-inside: avoid;
+    }
+}
+
+/* ===== QUALITY SETTINGS ===== */
+.quality-hd {
+    transform-origin: top left;
+}
+
+.quality-fullhd {
+    min-width: 1920px;
+}
+
+.quality-print {
+    min-width: 2480px;
+    /* A4 at 300dpi */
+}

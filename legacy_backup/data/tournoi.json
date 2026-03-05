@@ -1,0 +1,38 @@
+{
+  "tournoi": {
+    "id": "nouveau_tournoi",
+    "nom": {
+      "fr": "Nouveau Championnat de Rugby",
+      "mg": "Tompon'ny Rugby Vaovao"
+    },
+    "saison": "2025-2026",
+    "dateDebut": "2025-02-01",
+    "dateFin": "2025-05-30",
+    "organisateur": {
+      "fr": "Votre Organisation",
+      "mg": "Votre Organisation"
+    },
+    "logo": "assets/logos/tournoi.svg",
+    "sponsors": [],
+    "contacts": {
+      "telephone": "",
+      "mobile": "",
+      "email": "",
+      "site": ""
+    },
+    "reseauxSociaux": {
+      "facebook": "",
+      "instagram": "",
+      "twitter": "",
+      "youtube": ""
+    },
+    "couleurs": {
+      "primaire": "#1a1a2e",
+      "secondaire": "#16213e",
+      "accent": "#e94560",
+      "or": "#FFD700",
+      "argent": "#C0C0C0",
+      "bronze": "#CD7F32"
+    }
+  }
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Génération Calendrier - Rugby Admin</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+
+    <style>
+        .preview-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .preview-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .preview-journee {
+            color: #6366f1;
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preview-match {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .preview-teams {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-white);
+        }
+
+        .preview-info {
+            display: flex;
+            gap: 1rem;
+            color: var(--color-gray-400);
+            font-size: 0.75rem;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+        }
+
+        .alert-info {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #818cf8;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin.html" class="admin-logo">
+                    <span class="admin-logo-icon">🏉</span>
+                    <span>Rugby Admin</span>
+                </a>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="admin.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-tournoi.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                    <span>Tournoi</span>
+                </a>
+
+                <a href="admin-equipes.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Équipes</span>
+                </a>
+
+                <a href="admin-joueurs.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Joueurs</span>
+                </a>
+
+                <a href="admin-calendrier.html" class="admin-nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendrier</span>
+                </a>
+
+                <a href="admin-resultats.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Résultats</span>
+                </a>
+            </nav>
+
+            <div class="admin-user">
+                <div class="admin-user-info">
+                    <div class="admin-user-avatar" id="adminAvatar">A</div>
+                    <div class="admin-user-details">
+                        <span class="admin-user-name" id="adminUsername">Admin</span>
+                        <span class="admin-user-role">Administrateur</span>
+                    </div>
+                </div>
+                <button class="admin-logout-btn" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Déconnexion
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header-title">Génération Automatique du Calendrier</h1>
+                <p class="admin-header-subtitle">Créer le programme complet des matchs</p>
+            </div>
+
+            <div class="alert alert-info" id="infoAlert">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div>
+                    <strong>Génération automatique</strong><br>
+                    Le système créera tous les matchs avec confrontation complète (round-robin), assignera
+                    automatiquement les dates (chaque dimanche), les heures (9h, 11h, 13h, 15h) et les terrains.
+                </div>
+            </div>
+
+            <!-- Configuration Form -->
+            <div class="admin-form" style="margin-bottom: 2rem;">
+                <h3 style="color: white; margin-bottom: 1.5rem; font-size: 1.25rem;">Configuration</h3>
+
+                <div class="admin-form-row">
+                    <div class="form-group">
+                        <label class="form-label">Date de Début</label>
+                        <input type="date" class="form-input" id="startDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jour de la Semaine</label>
+                        <select class="form-input" id="dayOfWeek">
+                            <option value="0">Dimanche</option>
+                            <option value="6">Samedi</option>
+                            <option value="5">Vendredi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Matchs par Journée</label>
+                        <input type="number" class="form-input" id="matchesPerDay" value="4" min="1" max="10">
+                    </div>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="button" class="btn-secondary" id="previewBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Prévisualiser
+                    </button>
+
+                    <button type="button" class="btn-primary" id="generateBtn" style="display: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        Générer et Remplacer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div id="previewSection" style="display: none;">
+                <div class="admin-header" style="margin-bottom: 1rem;">
+                    <h2 class="admin-header-title" style="font-size: 1.5rem;">Prévisualisation</h2>
+                    <p class="admin-header-subtitle" id="previewStats"></p>
+                </div>
+
+                <div id="previewContent"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/calendar-generator.js"></script>
+
+    <script>
+        let calendarGenerator;
+        let previewData = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            calendarGenerator = new CalendarGenerator(adminPanel);
+
+            // Set default start date to next Sunday
+            const today = new Date();
+            const nextSunday = calendarGenerator.getNextDayOfWeek(today, 0);
+            document.getElementById('startDate').value = calendarGenerator.formatDate(nextSunday);
+
+            // Preview button
+            document.getElementById('previewBtn').addEventListener('click', generatePreview);
+
+            // Generate button
+            document.getElementById('generateBtn').addEventListener('click', () => {
+                if (confirm('⚠️ ATTENTION: Cela remplacera TOUS les matchs existants. Continuer ?')) {
+                    generateCalendar();
+                }
+            });
+        });
+
+        function generatePreview() {
+            const startDate = new Date(document.getElementById('startDate').value);
+            const dayOfWeek = parseInt(document.getElementById('dayOfWeek').value);
+            const matchesPerDay = parseInt(document.getElementById('matchesPerDay').value);
+
+            try {
+                previewData = calendarGenerator.previewCalendar({
+                    startDate,
+                    dayOfWeek,
+                    matchesPerDay,
+                    poules: ['A', 'B']
+                });
+
+                displayPreview(previewData);
+                document.getElementById('generateBtn').style.display = 'inline-flex';
+                adminPanel.showSuccess('Prévisualisation générée !');
+            } catch (error) {
+                adminPanel.showError('Erreur: ' + error.message);
+            }
+        }
+
+        function displayPreview(data) {
+            const section = document.getElementById('previewSection');
+            const content = document.getElementById('previewContent');
+            const stats = document.getElementById('previewStats');
+
+            section.style.display = 'block';
+            stats.textContent = `${data.matches.length} matchs · ${data.totalJournees} journées · Du ${formatDateFR(data.startDate)} au ${formatDateFR(data.endDate)}`;
+
+            // Group by journee
+            const byJournee = {};
+            data.matches.forEach(match => {
+                if (!byJournee[match.journee]) byJournee[match.journee] = [];
+                byJournee[match.journee].push(match);
+            });
+
+            content.innerHTML = Object.entries(byJournee).map(([journee, matches]) => `
+        <div class="preview-card">
+          <div class="preview-journee">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Journée ${journee}
+            <span style="color: var(--color-gray-400); font-weight: 400; font-size: 0.875rem;">
+              ${formatDateFR(matches[0].date)}
+            </span>
+          </div>
+          ${matches.map(match => {
+                const homeTeam = adminPanel.data.equipes.find(e => e.id === match.equipe_domicile.id);
+                const awayTeam = adminPanel.data.equipes.find(e => e.id === match.equipe_exterieur.id);
+
+                return `
+              <div class="preview-match">
+                <div class="preview-teams">
+                  <strong>${homeTeam?.nomCourt || match.equipe_domicile.id}</strong>
+                  <span style="color: var(--color-gray-500);">vs</span>
+                  <strong>${awayTeam?.nomCourt || match.equipe_exterieur.id}</strong>
+                </div>
+                <div class="preview-info">
+                  <span>🕐 ${match.heure}</span>
+                  <span>📍 ${match.lieu}</span>
+                </div>
+              </div>
+            `;
+            }).join('')}
+        </div>
+      `).join('');
+
+            // Scroll to preview
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateCalendar() {
+            if (!previewData) {
+                adminPanel.showError('Veuillez d\'abord prévisualiser le calendrier');
+                return;
+            }
+
+            try {
+                calendarGenerator.replaceCalendar(previewData.matches);
+                adminPanel.showSuccess(`✓ Calendrier généré ! ${previewData.matches.length} matchs créés`);
+
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1500);
+            } catch (error) {
+                adminPanel.showError('Erreur lors de la génération: ' + error.message);
+            }
+        }
+
+        function formatDateFR(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('fr-FR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    </script>
+</body>
+
+</html>

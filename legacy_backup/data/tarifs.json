@@ -1,0 +1,53 @@
+{
+    "tarifs": {
+        "adulte": {
+            "prix": 5000,
+            "devise": "Ar",
+            "label": {
+                "fr": "Adulte",
+                "mg": "Lehibe"
+            }
+        },
+        "enfant": {
+            "prix": 2000,
+            "devise": "Ar",
+            "trancheAge": "10-16 ans",
+            "label": {
+                "fr": "Enfant (10-16 ans)",
+                "mg": "Zaza (10-16 taona)"
+            }
+        },
+        "gratuit": {
+            "prix": 0,
+            "devise": "Ar",
+            "condition": {
+                "fr": "Gratuit pour les moins de 10 ans",
+                "mg": "Maimaim-poana ho an'ny latsaky ny 10 taona"
+            }
+        },
+        "abonnement": {
+            "prix": 40000,
+            "devise": "Ar",
+            "label": {
+                "fr": "Abonnement Saison",
+                "mg": "Fahaizana Vanim-potoana"
+            },
+            "avantages": {
+                "fr": "Accès à tous les matchs de la saison + place réservée",
+                "mg": "Fidirana amin'ny lalao rehetra amin'ny vanim-potoana + toerana voaomana"
+            }
+        },
+        "vip": {
+            "prix": 15000,
+            "devise": "Ar",
+            "label": {
+                "fr": "Tribune VIP",
+                "mg": "Tribona VIP"
+            },
+            "avantages": {
+                "fr": "Accès Tribune VIP + Rafraîchissements",
+                "mg": "Fidirana Tribona VIP + Zava-pisotro"
+            }
+        }
+    }
+}

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Export professionnel du calendrier de rugby en PDF ou Image">
+
+    <title>Export Calendrier - Rugby Tournament Manager</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations-3d.css">
+    <link rel="stylesheet" href="assets/css/export-templates.css">
+
+    <style>
+        .export-page {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: var(--space-6);
+            min-height: calc(100vh - 200px);
+        }
+
+        .export-sidebar {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .export-sidebar h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-5);
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            color: var(--color-gray-300);
+        }
+
+        .form-select,
+        .form-input {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            color: var(--color-white);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .form-select:hover,
+        .form-input:hover {
+            border-color: var(--color-accent);
+        }
+
+        .form-select:focus,
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+        }
+
+        .form-select option {
+            background: var(--color-primary);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            cursor: pointer;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--color-accent);
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-2);
+        }
+
+        .template-option {
+            padding: var(--space-3);
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            text-align: center;
+            transition: all var(--transition-fast);
+            font-size: var(--font-size-sm);
+        }
+
+        .template-option:hover {
+            background: rgba(233, 69, 96, 0.1);
+            border-color: var(--color-accent);
+        }
+
+        .template-option.active {
+            background: var(--gradient-accent);
+            border-color: var(--color-accent);
+        }
+
+        .template-option .icon {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-1);
+            display: block;
+        }
+
+        .export-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .export-preview {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-4);
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .preview-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        .preview-zoom {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .zoom-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--color-white);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .zoom-btn:hover {
+            background: var(--color-accent);
+        }
+
+        .preview-content {
+            transform-origin: top left;
+            transition: transform var(--transition-normal);
+        }
+
+        .preview-content.zoom-50 {
+            transform: scale(0.5);
+        }
+
+        .preview-content.zoom-75 {
+            transform: scale(0.75);
+        }
+
+        .preview-content.zoom-100 {
+            transform: scale(1);
+        }
+
+        @media (max-width: 1024px) {
+            .export-page {
+                grid-template-columns: 1fr;
+            }
+
+            .export-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body data-page-title="export.titre">
+    <div class="page-wrapper">
+        <div class="toast-container"></div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="header-logo">
+                        <span style="font-size: 2rem;">🏉</span>
+                        <h1 data-i18n="app.titre">Rugby Tournament</h1>
+                    </a>
+
+                    <nav class="nav">
+                        <a href="index.html" class="nav-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            <span data-i18n="navigation.accueil">Accueil</span>
+                        </a>
+                        <a href="calendrier.html" class="nav-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span data-i18n="navigation.calendrier">Calendrier</span>
+                        </a>
+                        <a href="classement.html" class="nav-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M8 21V11M16 21V7M12 21V16"></path>
+                                <path d="M5 21h14"></path>
+                            </svg>
+                            <span data-i18n="navigation.classement">Classement</span>
+                        </a>
+                        <a href="export-calendrier.html" class="nav-link active">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span data-i18n="navigation.export">Export</span>
+                        </a>
+                    </nav>
+
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="mg">MG</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Page Title -->
+                <div class="page-title">
+                    <h1>
+                        <span data-i18n="export.titre">Export Calendrier</span>
+                    </h1>
+                    <p>Générez des calendriers professionnels en PDF ou Image</p>
+                </div>
+
+                <div class="export-page">
+                    <!-- Sidebar Options -->
+                    <aside class="export-sidebar">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                                </path>
+                            </svg>
+                            Configuration
+                        </h2>
+
+                        <!-- Template Selection -->
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="export.template">Modèle</label>
+                            <div class="template-grid">
+                                <div class="template-option active" data-template="moderne">
+                                    <span class="icon">📋</span>
+                                    Moderne
+                                </div>
+                                <div class="template-option" data-template="3d-sphere">
+                                    <span class="icon">🌐</span>
+                                    3D Sphere
+                                </div>
+                                <div class="template-option" data-template="gradient">
+                                    <span class="icon">🎨</span>
+                                    Gradient
+                                </div>
+                                <div class="template-option" data-template="neon">
+                                    <span class="icon">💡</span>
+                                    Néon
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Format -->
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="export.format">Format</label>
+                            <select class="form-select" id="export-format">
+                                <option value="pdf">PDF Document</option>
+                                <option value="png">Image PNG</option>
+                                <option value="jpg">Image JPG</option>
+                            </select>
+                        </div>
+
+                        <!-- Language -->
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="export.langue">Langue</label>
+                            <select class="form-select" id="export-langue">
+                                <option value="fr">🇫🇷 Français</option>
+                                <option value="mg">🇲🇬 Malagasy</option>
+                            </select>
+                        </div>
+
+                        <!-- Orientation -->
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="export.orientation">Orientation</label>
+                            <select class="form-select" id="export-orientation">
+                                <option value="landscape" data-i18n="export.paysage">Paysage</option>
+                                <option value="portrait" data-i18n="export.portrait">Portrait</option>
+                            </select>
+                        </div>
+
+                        <!-- Quality -->
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="export.qualite">Qualité</label>
+                            <select class="form-select" id="export-quality">
+                                <option value="hd">HD (1280x720)</option>
+                                <option value="fullhd">Full HD (1920x1080)</option>
+                                <option value="print">Print (300 DPI)</option>
+                            </select>
+                        </div>
+
+                        <!-- Journées -->
+                        <div class="form-group">
+                            <label class="form-label">Journées à inclure</label>
+                            <div class="checkbox-group" id="journees-checkboxes">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="export.options">Options</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="opt-header" checked>
+                                    <span>Afficher en-tête</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="opt-sponsors" checked>
+                                    <span>Afficher sponsors</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="opt-tarifs" checked>
+                                    <span>Afficher tarifs</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="opt-contacts" checked>
+                                    <span>Afficher contacts</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="export-actions">
+                            <button class="btn btn-secondary btn-lg" id="btn-preview">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="export.apercu">Aperçu</span>
+                            </button>
+
+                            <button class="btn btn-gold btn-lg" id="btn-export">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span data-i18n="export.telecharger">Télécharger</span>
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Preview Area -->
+                    <div class="export-preview">
+                        <div class="preview-header">
+                            <span class="preview-title" data-i18n="export.apercu">Aperçu</span>
+                            <div class="preview-zoom">
+                                <button class="zoom-btn" data-zoom="50">50%</button>
+                                <button class="zoom-btn active" data-zoom="75">75%</button>
+                                <button class="zoom-btn" data-zoom="100">100%</button>
+                            </div>
+                        </div>
+
+                        <div class="preview-content zoom-75" id="export-preview-content">
+                            <!-- Preview will be rendered here -->
+                            <div style="text-align: center; padding: 100px 20px; color: var(--color-gray-400);">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1" style="margin-bottom: 20px; opacity: 0.5;">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <p>Cliquez sur "Aperçu" pour générer la prévisualisation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>© 2025 Rugby Regional Madagascar - <span data-i18n="general.droitsReserves">Tous droits
+                            réservés</span></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/export-pdf.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Wait for app initialization
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            let currentTemplate = 'moderne';
+
+            // Populate journées checkboxes
+            const journees = app.getJournees();
+            const checkboxContainer = document.getElementById('journees-checkboxes');
+
+            checkboxContainer.innerHTML = journees.map(j => `
+        <label class="checkbox-item">
+          <input type="checkbox" name="journee" value="${j}" checked>
+          <span>${i18n.t('calendrier.journee')} ${j}</span>
+        </label>
+      `).join('');
+
+            // Template selection
+            document.querySelectorAll('.template-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('.template-option').forEach(o => o.classList.remove('active'));
+                    opt.classList.add('active');
+                    currentTemplate = opt.dataset.template;
+                });
+            });
+
+            // Zoom controls
+            document.querySelectorAll('.zoom-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.zoom-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const content = document.getElementById('export-preview-content');
+                    content.className = 'preview-content zoom-' + btn.dataset.zoom;
+                });
+            });
+
+            // Preview button
+            document.getElementById('btn-preview').addEventListener('click', async () => {
+                const config = getExportConfig();
+                exportManager.setConfig(config);
+
+                document.getElementById('loading').style.display = 'flex';
+
+                try {
+                    await exportManager.generatePreview('export-preview-content');
+                } catch (error) {
+                    console.error('Preview error:', error);
+                    app.showError('Erreur lors de la génération de l\'aperçu');
+                }
+
+                document.getElementById('loading').style.display = 'none';
+            });
+
+            // Export button
+            document.getElementById('btn-export').addEventListener('click', async () => {
+                const config = getExportConfig();
+                exportManager.setConfig(config);
+
+                document.getElementById('loading').style.display = 'flex';
+
+                try {
+                    // Generate preview first if not already done
+                    const previewContent = document.getElementById('export-preview-content');
+                    if (!previewContent.querySelector('.export-container')) {
+                        await exportManager.generatePreview('export-preview-content');
+                    }
+
+                    // Export based on format
+                    if (config.format === 'pdf') {
+                        await exportManager.exportPDF('export-preview-content');
+                    } else {
+                        await exportManager.exportImage('export-preview-content', config.format);
+                    }
+                } catch (error) {
+                    console.error('Export error:', error);
+                    app.showError('Erreur lors de l\'export');
+                }
+
+                document.getElementById('loading').style.display = 'none';
+            });
+
+            // Get export configuration from form
+            function getExportConfig() {
+                const selectedJournees = [];
+                document.querySelectorAll('input[name="journee"]:checked').forEach(cb => {
+                    selectedJournees.push(parseInt(cb.value));
+                });
+
+                return {
+                    type: 'calendrier',
+                    template: currentTemplate,
+                    format: document.getElementById('export-format').value,
+                    langue: document.getElementById('export-langue').value,
+                    orientation: document.getElementById('export-orientation').value,
+                    quality: document.getElementById('export-quality').value,
+                    journees: selectedJournees,
+                    options: {
+                        showHeader: document.getElementById('opt-header').checked,
+                        showSponsors: document.getElementById('opt-sponsors').checked,
+                        showTarifs: document.getElementById('opt-tarifs').checked,
+                        showContacts: document.getElementById('opt-contacts').checked
+                    }
+                };
+            }
+
+            // Sync language selector with main app
+            document.getElementById('export-langue').value = i18n.getCurrentLang();
+        });
+    </script>
+</body>
+
+</html>

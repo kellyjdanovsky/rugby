@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clôture du Tournoi - Rugby Admin</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/toast.css">
+
+    <style>
+        .closure-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .closure-warning-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .podium-display {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .podium-winner {
+            text-align: center;
+        }
+
+        .podium-medal {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .podium-team {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .podium-points {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #6366f1;
+        }
+
+        .closure-btn {
+            padding: 1.5rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            border-radius: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+
+        .closure-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(239, 68, 68, 0.4);
+        }
+
+        .closure-btn:disabled {
+            background: rgba(156, 163, 175, 0.3);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin.html" class="admin-logo">
+                    <span class="admin-logo-icon">🏉</span>
+                    <span>Rugby Admin</span>
+                </a>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="admin.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-tournoi.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                    <span>Tournoi</span>
+                </a>
+
+                <a href="admin-equipes.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Équipes</span>
+                </a>
+
+                <a href="admin-joueurs.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Joueurs</span>
+                </a>
+
+                <a href="admin-calendrier.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendrier</span>
+                </a>
+
+                <a href="admin-resultats.html" class="admin-nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Résultats</span>
+                </a>
+            </nav>
+
+            <div class="admin-user">
+                <div class="admin-user-info">
+                    <div class="admin-user-avatar" id="adminAvatar">A</div>
+                    <div class="admin-user-details">
+                        <span class="admin-user-name" id="adminUsername">Admin</span>
+                        <span class="admin-user-role">Administrateur</span>
+                    </div>
+                </div>
+                <button class="admin-logout-btn" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Déconnexion
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-header-title">🏁 Clôture du Tournoi</h1>
+                <p class="admin-header-subtitle">Finaliser le championnat et générer le rapport final</p>
+            </div>
+
+            <!-- Warning -->
+            <div class="closure-warning">
+                <div class="closure-warning-icon">⚠️</div>
+                <h2 style="color: #f59e0b; margin-bottom: 1rem; font-size: 1.5rem;">Attention : Action Irréversible</h2>
+                <p style="color: var(--color-gray-300); font-size: 1.125rem;">
+                    La clôture du tournoi bloquera toute modification future des résultats.<br>
+                    Assurez-vous que tous les matchs sont joués et que les scores sont corrects.
+                </p>
+            </div>
+
+            <!-- Status Check -->
+            <div class="admin-card" style="margin-bottom: 2rem;">
+                <h3 style="color: white; margin-bottom: 1.5rem;">📋 Vérification de l'État du Tournoi</h3>
+                <div id="statusCheck"></div>
+            </div>
+
+            <!-- Podium -->
+            <div class="admin-card" style="margin-bottom: 2rem;" id="podiumSection" style="display: none;">
+                <h3 style="color: white; margin-bottom: 1.5rem; text-align: center;">🏆 Podium Final</h3>
+                <div class="podium-display" id="podiumDisplay"></div>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="admin-card" style="margin-bottom: 2rem;" id="statsSection" style="display: none;">
+                <h3 style="color: white; margin-bottom: 1.5rem;">📊 Résumé des Statistiques</h3>
+                <div id="statsSummary"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="closure-btn" id="closureBtn" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    Clôturer le Tournoi
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/toast-system.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            checkTournamentStatus();
+
+            document.getElementById('closureBtn').addEventListener('click', closeTournament);
+        });
+
+        function checkTournamentStatus() {
+            const statusDiv = document.getElementById('statusCheck');
+            const matchs = adminPanel.data.matchs || [];
+
+            const total = matchs.length;
+            const played = matchs.filter(m => m.statut === 'termine').length;
+            const remaining = total - played;
+
+            const allPlayed = remaining === 0;
+
+            statusDiv.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+          <div style="background: ${allPlayed ? 'rgba(16, 185, 129, 0.1)' : 'rgba(245, 158, 11, 0.1)'}; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid ${allPlayed ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'};">
+            <div style="font-size: 2rem; font-weight: 800; color: ${allPlayed ? '#10b981' : '#f59e0b'};">${played}/${total}</div>
+            <div style="color: var(--color-gray-400); font-size: 0.875rem; margin-top: 0.5rem;">Matchs Joués</div>
+          </div>
+          <div style="background: ${remaining === 0 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)'}; padding: 1.5rem; border-radius: 0.75rem; border: 1px solid ${remaining === 0 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'};">
+            <div style="font-size: 2rem; font-weight: 800; color: ${remaining === 0 ? '#10b981' : '#ef4444'};">${remaining}</div>
+            <div style="color: var(--color-gray-400); font-size: 0.875rem; margin-top: 0.5rem;">Matchs Restants</div>
+          </div>
+          <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(99, 102, 241, 0.3);">
+            <div style="font-size: 2rem; font-weight: 800; color: #6366f1;">${adminPanel.data.equipes?.length || 0}</div>
+            <div style="color: var(--color-gray-400); font-size: 0.875rem; margin-top: 0.5rem;">Équipes</div>
+          </div>
+        </div>
+        
+        ${!allPlayed ? `
+          <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border-radius: 0.5rem; color: #ef4444; text-align: center;">
+            ⚠️ Il reste ${remaining} match(s) non joué(s). Veuillez terminer tous les matchs avant de clôturer.
+          </div>
+        ` : `
+          <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 0.5rem; color: #10b981; text-align: center;">
+            ✓ Tous les matchs sont terminés. Le tournoi peut être clôturé.
+          </div>
+        `}
+      `;
+
+            if (allPlayed) {
+                document.getElementById('closureBtn').disabled = false;
+                showFinalStats();
+            }
+        }
+
+        function showFinalStats() {
+            const rankings = app.calculateRankings();
+            const stats = app.getGlobalStats();
+
+            // Podium
+            const podiumSection = document.getElementById('podiumSection');
+            const podiumDisplay = document.getElementById('podiumDisplay');
+
+            podiumSection.style.display = 'block';
+
+            if (rankings.length >= 3) {
+                podiumDisplay.innerHTML = `
+          <div class="podium-winner">
+            <div class="podium-medal">🥈</div>
+            <div style="background: ${rankings[1].equipe.couleurPrimaire}; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: 800; color: white;">${rankings[1].equipe.nomCourt}</div>
+            <div class="podium-team">${rankings[1].equipe.nom}</div>
+            <div class="podium-points">${rankings[1].pts} pts</div>
+          </div>
+          
+          <div class="podium-winner">
+            <div class="podium-medal">🥇</div>
+            <div style="background: ${rankings[0].equipe.couleurPrimaire}; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; font-weight: 800; color: white; box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);">${rankings[0].equipe.nomCourt}</div>
+            <div class="podium-team" style="font-size: 1.75rem;">${rankings[0].equipe.nom}</div>
+            <div class="podium-points" style="font-size: 2.5rem;">${rankings[0].pts} pts</div>
+          </div>
+          
+          <div class="podium-winner">
+            <div class="podium-medal">🥉</div>
+            <div style="background: ${rankings[2].equipe.couleurPrimaire}; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: 800; color: white;">${rankings[2].equipe.nomCourt}</div>
+            <div class="podium-team">${rankings[2].equipe.nom}</div>
+            <div class="podium-points">${rankings[2].pts} pts</div>
+          </div>
+        `;
+            }
+
+            // Stats
+            const statsSection = document.getElementById('statsSection');
+            const statsSummary = document.getElementById('statsSummary');
+
+            statsSection.style.display = 'block';
+
+            statsSummary.innerHTML = `
+        <div style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: white;">${stats.matchsJoues}</div>
+          <div style="color: var(--color-gray-400); font-size: 0.875rem;">Matchs Joués</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #f59e0b;">${stats.totalEssais}</div>
+          <div style="color: var(--color-gray-400); font-size: 0.875rem;">Total Essais</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #10b981;">${stats.totalPoints.toLocaleString()}</div>
+          <div style="color: var(--color-gray-400); font-size: 0.875rem;">Points Marqués</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #3b82f6;">${stats.totalAfluence.toLocaleString()}</div>
+          <div style="color: var(--color-gray-400); font-size: 0.875rem;">Spectateurs</div>
+        </div>
+      `;
+        }
+
+        function closeTournament() {
+            if (!confirm('⚠️ ATTENTION : Cette action est IRRÉVERSIBLE.\n\nEn clôturant le tournoi, vous bloquez toute modification future.\n\nÊtes-vous absolument certain de vouloir continuer ?')) {
+                return;
+            }
+
+            const rankings = app.calculateRankings();
+            const stats = app.getGlobalStats();
+
+            const finalReport = {
+                dateCloture: new Date().toISOString(),
+                classementFinal: rankings,
+                podium: rankings.slice(0, 3),
+                statistiques: stats,
+                champion: rankings[0]
+            };
+
+            // Mark tournament as closed
+            adminPanel.data.tournoi.statut = 'cloture';
+            adminPanel.data.tournoi.rapportFinal = finalReport;
+
+            // Save
+            adminPanel.saveData();
+
+            // Export final report
+            exportFinalReport(finalReport);
+
+            toastSystem.success('🏆 Tournoi clôturé avec succès !', { duration: 5000 });
+
+            setTimeout(() => {
+                window.location.href = 'admin.html';
+            }, 2000);
+        }
+
+        function exportFinalReport(report) {
+            const dataStr = JSON.stringify(report, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `rapport-final-tournoi-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+
+</html>

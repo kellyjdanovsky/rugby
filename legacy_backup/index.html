@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Système de gestion de tournoi de rugby - Dashboard, calendrier, classement et statistiques">
+  <meta name="keywords" content="rugby, tournoi, madagascar, calendrier, classement">
+  <meta name="author" content="Rugby Regional Madagascar">
+  
+  <title>Rugby Tournament Manager - Dashboard</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏉</text></svg>">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/animations-3d.css">
+  
+  <style>
+    /* Dashboard specific styles */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+    
+    .dashboard-section {
+      margin-bottom: var(--space-8);
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-5);
+    }
+    
+    .section-title {
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .section-title svg {
+      color: var(--color-accent);
+    }
+    
+    .hero-section {
+      text-align: center;
+      padding: var(--space-16) var(--space-6);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(233, 69, 96, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .hero-title {
+      font-size: var(--font-size-5xl);
+      font-weight: 900;
+      margin-bottom: var(--space-4);
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientFlow 4s ease infinite;
+      background-size: 200% 100%;
+    }
+    
+    .hero-subtitle {
+      font-size: var(--font-size-xl);
+      color: var(--color-gray-300);
+      margin-bottom: var(--space-8);
+    }
+    
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-12);
+      margin-top: var(--space-8);
+    }
+    
+    .hero-stat {
+      text-align: center;
+    }
+    
+    .hero-stat-value {
+      font-size: var(--font-size-4xl);
+      font-weight: 800;
+      color: var(--color-white);
+    }
+    
+    .hero-stat-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-400);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .matchs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: var(--space-4);
+    }
+    
+    .mini-rank-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-2);
+      transition: all var(--transition-fast);
+    }
+    
+    .mini-rank-item:hover {
+      background: rgba(233, 69, 96, 0.1);
+      transform: translateX(5px);
+    }
+    
+    .mini-rank-item .rank {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: var(--font-size-sm);
+    }
+    
+    .mini-rank-item .rank-1 { background: var(--gradient-gold); color: #333; }
+    .mini-rank-item .rank-2 { background: var(--gradient-silver); color: #333; }
+    .mini-rank-item .rank-3 { background: var(--gradient-bronze); color: #333; }
+    
+    .mini-rank-item .team-logo-small {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--font-size-xs);
+      color: white;
+    }
+    
+    .mini-rank-item .team-name {
+      flex: 1;
+      font-weight: 500;
+    }
+    
+    .mini-rank-item .points {
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+    
+    .team-initial {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--font-size-sm);
+      color: white;
+      border-radius: var(--radius-md);
+    }
+    
+    .quick-links {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: var(--space-6);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-title {
+        font-size: var(--font-size-3xl);
+      }
+      
+      .matchs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page-title="navigation.accueil">
+  <div class="page-wrapper">
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading" style="display: none;">
+      <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <a href="index.html" class="header-logo">
+            <span style="font-size: 2rem;">🏉</span>
+            <h1 data-i18n="app.titre">Rugby Tournament</h1>
+          </a>
+          
+          <nav class="nav">
+            <a href="index.html" class="nav-link active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span data-i18n="navigation.accueil">Accueil</span>
+            </a>
+            <a href="calendrier.html" class="nav-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="navigation.calendrier">Calendrier</span>
+            </a>
+            <a href="classement.html" class="nav-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 21V11M16 21V7M12 21V16"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              <span data-i18n="navigation.classement">Classement</span>
+            </a>
+            <a href="statistiques.html" class="nav-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span data-i18n="navigation.statistiques">Statistiques</span>
+            </a>
+            <a href="export-calendrier.html" class="nav-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="navigation.export">Export</span>
+            </a>
+          </nav>
+          
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="mg">MG</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+          <h1 class="hero-title gradient-text-animate" id="tournoi-nom">Championnat Régional de Rugby 2025</h1>
+          <p class="hero-subtitle" id="tournoi-organisateur">Ligue Régionale de Rugby Madagascar</p>
+          
+          <div class="hero-stats">
+            <div class="hero-stat float">
+              <div class="hero-stat-value" id="stat-equipes">12</div>
+              <div class="hero-stat-label" data-i18n="navigation.equipes">Équipes</div>
+            </div>
+            <div class="hero-stat float float-delay-1">
+              <div class="hero-stat-value" id="stat-matchs-joues">0</div>
+              <div class="hero-stat-label" data-i18n="classement.matchsJoues">Matchs Joués</div>
+            </div>
+            <div class="hero-stat float float-delay-2">
+              <div class="hero-stat-value" id="stat-total-essais">0</div>
+              <div class="hero-stat-label" data-i18n="statistiques.essaisMarques">Essais</div>
+            </div>
+            <div class="hero-stat float float-delay-3">
+              <div class="hero-stat-value" id="stat-moyenne-affluence">0</div>
+              <div class="hero-stat-label" data-i18n="match.affluence">Affluence Moy.</div>
+            </div>
+          </div>
+          
+          <div class="quick-links mt-8">
+            <a href="calendrier.html" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="calendrier.titre">Voir le Calendrier</span>
+            </a>
+            <a href="export-calendrier.html" class="btn btn-gold btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="export.telecharger">Télécharger</span>
+            </a>
+          </div>
+        </section>
+        
+        <!-- Stats Grid -->
+        <div class="dashboard-grid">
+          <div class="stat-card scale-in">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-matchs-programmes">0</div>
+            <div class="stat-label" data-i18n="calendrier.statut.programme">Matchs Programmés</div>
+          </div>
+          
+          <div class="stat-card scale-in">
+            <div class="stat-icon" style="background: var(--gradient-gold);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+            </div>
+            <div class="stat-value text-gold" id="stat-leader">-</div>
+            <div class="stat-label" data-i18n="classement.equipe">Leader</div>
+          </div>
+          
+          <div class="stat-card scale-in">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-max-score">0</div>
+            <div class="stat-label">Score Max</div>
+          </div>
+          
+          <div class="stat-card scale-in">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="stat-value" id="stat-total-spectateurs">0</div>
+            <div class="stat-label">Total Spectateurs</div>
+          </div>
+        </div>
+        
+        <div id="dashboard-content">
+          <!-- Next Matches Section -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span data-i18n="calendrier.statut.programme">Prochains Matchs</span>
+              </h2>
+              <a href="calendrier.html" class="btn btn-secondary" data-i18n="general.voirTout">Voir tout →</a>
+            </div>
+            <div class="matchs-grid" id="next-matchs">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+          
+          <!-- Recent Results Section -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span data-i18n="calendrier.statut.termine">Derniers Résultats</span>
+              </h2>
+            </div>
+            <div class="matchs-grid" id="recent-matchs">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+          
+          <!-- Rankings Preview -->
+          <section class="dashboard-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="7"></circle>
+                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+                <span data-i18n="classement.titre">Classement</span>
+              </h2>
+              <a href="classement.html" class="btn btn-secondary">Voir complet →</a>
+            </div>
+            <div class="card">
+              <div id="mini-classement">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </section>
+        </div>
+        
+        <!-- Sponsors Section -->
+        <section class="sponsors-section">
+          <p class="sponsors-title" data-i18n="general.sponsors">Nos Sponsors</p>
+          <div class="sponsors-grid" id="sponsors-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 data-i18n="app.titre">Rugby Tournament</h3>
+            <p data-i18n="app.sousTitre">Système de gestion des matchs et classements</p>
+            <div class="social-links">
+              <a href="#" class="social-link" title="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </a>
+              <a href="#" class="social-link" title="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="#" class="social-link" title="Twitter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          
+          <div class="footer-section">
+            <h3 data-i18n="navigation.calendrier">Navigation</h3>
+            <a href="calendrier.html" data-i18n="navigation.calendrier">Calendrier</a>
+            <a href="classement.html" data-i18n="navigation.classement">Classement</a>
+            <a href="statistiques.html" data-i18n="navigation.statistiques">Statistiques</a>
+            <a href="export-calendrier.html" data-i18n="navigation.export">Export</a>
+          </div>
+          
+          <div class="footer-section">
+            <h3 data-i18n="general.contacts">Contacts</h3>
+            <p id="footer-tel">📞 +261 20 22 123 45</p>
+            <p id="footer-email">📧 contact@rugby-regional.mg</p>
+            <p id="footer-web">🌐 www.rugby-regional.mg</p>
+          </div>
+          
+          <div class="footer-section">
+            <h3 data-i18n="tarifs.titre">Tarifs</h3>
+            <p id="footer-tarif-adulte">👤 Adulte: 5 000 Ar</p>
+            <p id="footer-tarif-enfant">👦 Enfant: 2 000 Ar</p>
+            <p id="footer-tarif-gratuit">🎁 Gratuit < 10 ans</p>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>© 2025 Rugby Regional Madagascar - <span data-i18n="general.droitsReserves">Tous droits réservés</span></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Dashboard specific initialization
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Wait for app to initialize
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      // Update hero section with tournament data
+      if (app.data.tournoi) {
+        const tournoi = app.data.tournoi;
+        document.getElementById('tournoi-nom').textContent = i18n.getBilingual(tournoi.nom);
+        document.getElementById('tournoi-organisateur').textContent = i18n.getBilingual(tournoi.organisateur);
+        
+        // Update sponsors
+        const sponsorsGrid = document.getElementById('sponsors-grid');
+        if (sponsorsGrid && tournoi.sponsors) {
+          sponsorsGrid.innerHTML = tournoi.sponsors.map(s => `
+            <div class="sponsor-item" style="color: ${s.couleur}; font-weight: 600;">
+              ${s.nom}
+            </div>
+          `).join('');
+        }
+        
+        // Update contacts
+        if (tournoi.contacts) {
+          document.getElementById('footer-tel').textContent = '📞 ' + tournoi.contacts.telephone;
+          document.getElementById('footer-email').textContent = '📧 ' + tournoi.contacts.email;
+          document.getElementById('footer-web').textContent = '🌐 ' + tournoi.contacts.site;
+        }
+      }
+      
+      // Update stats
+      if (app.data.equipes) {
+        document.getElementById('stat-equipes').textContent = app.data.equipes.length;
+      }
+      
+      const stats = app.getGlobalStats();
+      document.getElementById('stat-max-score').textContent = stats.maxScore;
+      document.getElementById('stat-total-spectateurs').textContent = stats.totalAfluence.toLocaleString();
+      
+      // Get leader
+      const rankings = app.calculateRankings();
+      if (rankings.length > 0) {
+        document.getElementById('stat-leader').textContent = rankings[0].equipe.nomCourt;
+      }
+    });
+  </script>
+</body>
+</html>
